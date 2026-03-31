@@ -7,57 +7,89 @@ import anime from "animejs";
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<THREE.Group | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null); // Ref para el renderer
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    // 1. ESCENA Y CÁMARA
     const scene = new THREE.Scene();
-    // Cámara con campo de visión amplio para evitar recortes técnicos
     const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.set(0, 0, 8); 
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // 2. RENDERER OPTIMIZADO
+    const renderer = new THREE.WebGLRenderer({ 
+      antialias: true, 
+      alpha: true,
+      powerPreference: "high-performance" // Sugiere al navegador usar la GPU dedicada
+    });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
+    rendererRef.current = renderer;
 
+    // 3. LUCES
     scene.add(new THREE.AmbientLight(0xffffff, 1.5));
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(5, 5, 5);
     scene.add(light);
 
+    // 4. CARGA DEL NUEVO ARCHIVO .GLB
     const loader = new GLTFLoader();
-    loader.load("/models/scene.gltf", (gltf) => {
+    // Cambiamos la ruta al nuevo archivo scene-v1.glb
+    loader.load("/models/scene-v1.glb", (gltf) => {
       const model = gltf.scene;
-      model.scale.set(30, 30, 30); // Escala grande y protagónica
+      
+      // Ajuste de escala (los GLB a veces vienen con escalas distintas a los OBJ)
+      model.scale.set(30, 30, 30); 
       
       const box = new THREE.Box3().setFromObject(model);
       const center = box.getCenter(new THREE.Vector3());
       model.position.sub(center); 
       
-      // Las movemos a la derecha, pero al no tener "caja", no se cortarán
       model.position.x = 2.5; 
       
       scene.add(model);
       modelRef.current = model;
       setIsLoaded(true);
-    });
+    }, 
+    undefined, 
+    (error) => console.error("Error cargando el modelo GLB:", error));
 
+    // 5. ANIMACIÓN Y RESIZE
+    let animationId: number;
     const animate = () => {
-      if (modelRef.current) modelRef.current.rotation.y += 0.005;
+      if (modelRef.current) {
+        modelRef.current.rotation.y += 0.005;
+      }
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
+      animationId = requestAnimationFrame(animate);
     };
     animate();
 
+    const handleResize = () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    };
+    window.addEventListener('resize', handleResize);
+
+    // 6. LIMPIEZA TOTAL (Para evitar que se ponga lento al navegar)
     return () => {
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationId);
       renderer.dispose();
-      if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement);
+      scene.clear();
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
+  // 7. ANIMACIONES DE REVELACIÓN (Anime.js)
   useEffect(() => {
     if (isLoaded) {
       anime({
@@ -73,13 +105,15 @@ const Hero = () => {
 
   return (
     <section className="hero-section">
-      {/* El fondo 3D ahora ocupa toda la sección, eliminando el recorte visual */}
       <div ref={containerRef} className="hero-3d-background"></div>
       
       <div className="hero-container">
         <div className="hero-content">
-          <span className="badge hero-reveal">COLECCIÓN 2026</span>
-          <h1 className="hero-title hero-reveal">VEOPTICS<br/><span className="text-gradient">A NEW VISION</span></h1>
+          <span className="badge-modern hero-reveal">COLECCIÓN 2026</span>
+          <h1 className="hero-title hero-reveal">
+            VEOPTICS<br/>
+            <span className="text-gradient">A NEW VISION</span>
+          </h1>
           <p className="hero-text hero-reveal">
             Ubicados en el Edificio Quantum, Cuenca. <br/>
             Experimenta la claridad visual con tecnología de vanguardia.
