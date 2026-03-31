@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react"; // Eliminamos useState
 import "./About.css";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -6,7 +6,6 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 const About = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  
   const modelRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
@@ -27,21 +26,17 @@ const About = () => {
     light.position.set(5, 5, 5);
     scene.add(light);
 
-    // CONFIGURACIÓN DE DRACO
     const dracoLoader = new DRACOLoader();
-    // Decodificador estándar de Google (no necesitas instalar nada extra)
     dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
 
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
 
-    // USAMOS EL NUEVO NOMBRE DEL ARCHIVO
     loader.load(
       "/models/Glasses-compressed.glb", 
       (gltf) => {
         const model = gltf.scene;
 
-        // Limpieza de materiales para asegurar visibilidad
         model.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
@@ -54,7 +49,6 @@ const About = () => {
           }
         });
 
-        // Auto-escala y centrado
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
@@ -66,9 +60,7 @@ const About = () => {
 
         scene.add(model);
         modelRef.current = model;
-      },
-      
-     
+      }
     );
 
     const animate = () => {
@@ -88,8 +80,8 @@ const About = () => {
     <section className="about-section">
       <div className="about-grid">
         <div className="about-visual">
+          {/* Solo el contenedor del modelo 3D */}
           <div ref={containerRef} style={{ width: '100%', height: '500px' }}></div>
-          <p style={{ textAlign: 'center', fontSize: '12px', color: '#666' }}>{status}</p>
         </div>
         <div className="about-content">
           <h2 className="about-title">TECNOLOGÍA <br/><span className="text-gradient">COMPRESA.</span></h2>
