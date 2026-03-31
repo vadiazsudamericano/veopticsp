@@ -1,0 +1,97 @@
+.map-section {
+  position: relative;
+  padding: 100px 8%;
+  background: #ffffff;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* MARCA DE AGUA: Esto soluciona el "vacio" */
+.bg-logo-watermark {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  transform: translateY(-50%);
+  font-size: 20rem;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.03); /* Casi invisible, muy elegante */
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.map-container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  width: 100%;
+  align-items: center;
+}
+
+.section-title {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-item h4 {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: #7000ff;
+  margin-bottom: 10px;
+}
+
+.info-item p {
+  font-size: 1.2rem;
+  color: #444;
+  margin: 2px 0;
+}
+
+.btn-map {
+  width: fit-content;
+  margin-top: 20px;
+  padding: 15px 30px;
+  background: #000;
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* DISEÑO DEL MAPA: Para que no parezca un cuadro suelto */
+.map-visual {
+  height: 500px;
+  width: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+}
+
+.map-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .map-container { grid-template-columns: 1fr; }
+  .bg-logo-watermark { font-size: 10rem; top: 20%; }
+}

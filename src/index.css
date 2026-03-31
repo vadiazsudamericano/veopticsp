@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+
+/* 1. VARIABLES DE MARCA */
+:root {
+  --primary-purple: #7000ff;
+  --primary-cyan: #00d4ff;
+  --bg-white: #fbfaff; 
+  --section-padding: 100px;
+}
+
+/* 2. RESET MAESTRO (ELIMINA HUECOS) */
+* {
+  margin: 0 !important; /* Fuerza la unión de secciones */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* 3. COMPORTAMIENTO DE SECCIONES */
+section {
+  display: block;
+  position: relative;
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+  /* Usamos padding para el aire interno, margin 0 para el externo */
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  background-color: transparent; 
+}
+
+/* 4. UTILIDADES VISUALES */
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary-purple), var(--primary-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Efecto de texto con borde para estilo "bonito" */
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #000;
+}
+
+/* 5. HERO SECTION */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 10% !important; /* El !important del reset afecta aquí, lo corregimos */
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -3px;
+}
+
+/* 6. BOTONES PREMIUM */
+.btn-dark {
+  background: #000;
+  color: #fff;
+  padding: 18px 35px;
+  border-radius: 100px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin-top: 20px !important; /* Permitimos margen superior solo aquí */
+}
+
+.btn-dark:hover {
+  transform: translateY(-5px);
+  background: var(--primary-purple);
+  box-shadow: 0 15px 30px rgba(112, 0, 255, 0.2);
+}
+
+/* REVELACIÓN SUAVE */
+.scroll-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
